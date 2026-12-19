@@ -1,6 +1,7 @@
 .cache
 node_modules
 dist
+.test-env/
 stats.html
 yarn-error.log
 
