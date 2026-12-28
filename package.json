@@ -11,7 +11,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@logseq/libs": "^0.0.15",
+    "@logseq/libs": "0.0.17",
     "logseq-l10n": "^0.2.0",
     "preact": "^10.6.4",
     "rambdax": "^8.0.0"
@@ -23,5 +23,11 @@
     "@swc/core": "^1.2.187",
     "rollup": "^2.74.1",
     "rollup-plugin-swc3": "^0.3.0"
+  },
+  "overrides": {
+    "@logseq/libs@0.0.17": {
+      "dompurify": "3.5.2",
+      "lodash-es": "4.18.1"
+    }
   }
 }

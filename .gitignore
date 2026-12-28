@@ -3,3 +3,5 @@ node_modules
 dist
 stats.html
 yarn-error.log
+tmp/
+logseq-plugin-wrap.code-workspace
