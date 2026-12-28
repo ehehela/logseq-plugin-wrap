@@ -16,9 +16,23 @@ async function main() {
 
   await setup({ builtinTranslations: { "zh-CN": zhCN } })
 
-  const definitions = await getDefinitions()
+  const api = parent.logseq?.api
+  if (!api) throw new Error("Logseq host API is unavailable")
+  // The plugin can start before the desktop client opens its first graph.
+  if (api.check_current_is_db_graph && !api.get_current_graph()) {
+    await new Promise((resolve) => {
+      const stop = logseq.App.onCurrentGraphChanged(() => {
+        if (api.get_current_graph()) {
+          stop()
+          resolve()
+        }
+      })
+    })
+  }
+  const isDb = (await api.check_current_is_db_graph?.()) === true
+  const definitions = await getDefinitions(isDb)
 
-  provideStyles()
+  provideStyles(isDb)
 
   const model = {}
   for (const definition of definitions) {
@@ -102,7 +116,7 @@ async function main() {
   console.log("#wrap loaded")
 }
 
-function provideStyles() {
+function provideStyles(isDb) {
   logseq.provideStyle(`
     :root {
       --kef-wrap-tb-bg: #333e;
@@ -169,6 +183,11 @@ function provideStyles() {
       background: #fef3ac !important;
       color: #262626 !important;
     }
+    ${isDb ? dbStyles : originalStyles}
+  `)
+}
+
+const originalStyles = `
     span[data-ref="#red"],
     span[data-ref="#green"],
     span[data-ref="#blue"],
@@ -265,10 +284,96 @@ function provideStyles() {
     .block-content-inner:has(+ .block-body [data-ref="#caption"] + mark) > .flex-1 {
       text-align: center;
     }
-  `)
-}
+`
 
-async function getDefinitions() {
+const dbStyles = `
+    mark.kef-wrap-hl-red {
+      background: #ffc7c7 !important;
+      color: #262626 !important;
+    }
+    mark.kef-wrap-hl-green {
+      background: #ccffc1 !important;
+      color: #262626 !important;
+    }
+    mark.kef-wrap-hl-blue {
+      background: #abdfff !important;
+      color: #262626 !important;
+    }
+    u:is(.kef-wrap-underline-red, .kef-wrap-underline-green, .kef-wrap-underline-blue) > code {
+      background-color: var(--ls-page-inline-code-bg-color,#eee) !important;
+      color: var(--ls-page-inline-code-color) !important;
+    }
+    u.kef-wrap-underline-red {
+      text-decoration: underline 2px solid #e20f0f !important;
+      text-underline-position: under !important;
+      text-underline-offset: 2px;
+      padding: 0;
+      border-radius: 0;
+      background: unset !important;
+      color: unset !important;
+    }
+    u.kef-wrap-underline-green {
+      text-decoration: underline 2px solid #1ac407 !important;
+      text-underline-position: under !important;
+      text-underline-offset: 2px;
+      padding: 0;
+      border-radius: 0;
+      background: unset !important;
+      color: unset !important;
+    }
+    u.kef-wrap-underline-blue {
+      text-decoration: underline 2px solid #0764c4 !important;
+      text-underline-position: under !important;
+      text-underline-offset: 2px;
+      padding: 0;
+      border-radius: 0;
+      background: unset !important;
+      color: unset !important;
+    }
+    mark.kef-wrap-text-red {
+      color: #e20f0f !important;
+      background: unset !important;
+      padding: 0;
+      border-radius: 0;
+    }
+    mark.kef-wrap-text-green {
+      color: #1ac21a !important;
+      background: unset !important;
+      padding: 0;
+      border-radius: 0;
+    }
+    mark.kef-wrap-text-blue {
+      color: #104de0 !important;
+      background: unset !important;
+      padding: 0;
+      border-radius: 0;
+    }
+    span.kef-wrap-cloze {
+      color: transparent !important;
+      background: unset !important;
+      text-decoration: underline 1px dashed var(--ls-primary-text-color) !important;
+      text-underline-position: under !important;
+    }
+    span.kef-wrap-cloze:hover {
+      color: var(--ls-primary-text-color) !important;
+      background: unset !important;
+    }
+    span.kef-wrap-caption {
+      background: unset !important;
+      font-size: 0.875em;
+      font-style: italic;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+
+    .ls-block:has(> .block-children-container > .block-children > .blocks-list-wrap > .ls-block > .block-main-container .kef-wrap-caption)
+      > .block-main-container .block-title-wrap {
+      text-align: center;
+    }
+`
+
+async function getDefinitions(isDb) {
   const ret = Object.entries(logseq.settings ?? {})
     .filter(
       ([k, v]) =>
@@ -290,7 +395,7 @@ async function getDefinitions() {
   if (ret.length > 0) return ret
 
   const { preferredFormat } = await logseq.App.getUserConfigs()
-  return [
+  const defaults = [
     {
       key: "group-ref",
       items: [
@@ -484,6 +589,62 @@ async function getDefinitions() {
       icon: '<svg t="1643381967522" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1377" width="200" height="200"><path d="M824.4 438.8c0-37.6-30-67.6-67.6-67.6l-135.2 0L621.6 104.8c0-37.6-30-67.6-67.6-67.6-37.6 0-67.6 30-67.6 67.6l0 266.4L358.8 371.2c-37.6 0-67.6 30-67.6 67.6l0 67.6L828 506.4l0-67.6L824.4 438.8 824.4 438.8zM824.4 574c-11.2 0-536.8 0-536.8 0S250 972 88.4 972L280 972c75.2 0 108.8-217.6 108.8-217.6s33.6 195.2 3.6 217.6l105.2 0c-3.6 0 0 0 11.2 0 52.4-7.6 60-247.6 60-247.6s52.4 244 45.2 244c-26.4 0-78.8 0-105.2 0l0 0 154 0c-7.6 0 0 0 11.2 0 48.8-11.2 52.4-187.6 52.4-187.6s22.4 187.6 15.2 187.6c-18.8 0-48.8 0-67.6 0l-3.6 0 90 0C895.6 972 903.2 784.4 824.4 574L824.4 574z" p-id="1378" fill="#eeeeee"></path></svg>',
     },
   ]
+  if (!isDb) return defaults
+
+  for (const group of defaults) {
+    if (group.key === "repl-clear") {
+      group.db = true
+      continue
+    }
+    group.items = group.items.filter(({ key }) => key !== "wrap-annotate")
+    for (const item of group.items) {
+      const mark = dbMarks[item.key]
+      if (mark) {
+        item.template = `[:${mark.tag} {:class "${mark.className}"} "$^"]`
+        item.db = true
+      }
+    }
+  }
+  return defaults
+}
+
+const dbMarks = {
+  "wrap-caption": { tag: "span", className: "kef-wrap-caption" },
+  "wrap-cloze2": { tag: "span", className: "kef-wrap-cloze" },
+  ...Object.fromEntries(
+    ["red", "green", "blue"].flatMap((color) =>
+      ["hl", "text", "underline"].map((kind) => [
+        `wrap-${color}-${kind}`,
+        { tag: kind === "underline" ? "u" : "mark", className: `kef-wrap-${kind}-${color}` },
+      ]),
+    ),
+  ),
+}
+
+const dbMarkPattern = new RegExp(
+  Object.values(dbMarks)
+    .map(({ tag, className }) => `\\[:${tag} \\{:class "${className}"\\} "((?:\\\\.|[^"\\\\])*)"\\]`)
+    .join("|"),
+  "g",
+)
+
+function clearDbFormatting(before, selection, after, start, end, regex, replacement) {
+  const clear = (text) => text.replace(new RegExp(regex, "g"), replacement)
+  let offset = 0
+  let plain = ""
+  for (const match of selection.matchAll(dbMarkPattern)) {
+    plain += clear(selection.slice(offset, match.index))
+    offset = match.index + match[0].length
+    const groups = match.slice(1)
+    const value = groups.find((group) => group !== undefined)
+    try {
+      plain += JSON.parse(`"${value}"`)
+    } catch {
+      plain += match[0]
+    }
+  }
+  plain += clear(selection.slice(offset))
+  return [before + plain + after, start, start + plain.length]
 }
 
 function registerCommand(model, { key, label, binding }) {
@@ -499,12 +660,12 @@ function registerCommand(model, { key, label, binding }) {
 
 function registerModel(
   model,
-  { key, template, pluginCommand, regex, replacement },
+  { key, template, pluginCommand, regex, replacement, db },
 ) {
   if (key.startsWith("wrap-")) {
-    model[key] = () => updateBlockText(wrap, template, pluginCommand)
+    model[key] = () => updateBlockText(wrap, template, pluginCommand, db)
   } else if (key.startsWith("repl-")) {
-    model[key] = () => updateBlockText(repl, regex, replacement)
+    model[key] = () => updateBlockText(db ? clearDbFormatting : repl, regex, replacement)
   }
 }
 
@@ -550,6 +711,7 @@ async function wrap(
   end,
   template,
   pluginCommand,
+  db,
 ) {
   const m = selection.match(/\s+$/)
   const [text, whitespaces] =
@@ -574,10 +736,11 @@ async function wrap(
   }
 
   const [wrapBefore, wrapAfter] = template.split("$^")
+  const content = db ? JSON.stringify(text).slice(1, -1) : text
   return [
-    `${before}${wrapBefore}${text}${wrapAfter ?? ""}${whitespaces}${after}`,
+    `${before}${wrapBefore}${content}${wrapAfter ?? ""}${whitespaces}${after}`,
     start,
-    end + wrapBefore.length - whitespaces.length + wrapAfter.length,
+    end + wrapBefore.length - whitespaces.length + wrapAfter.length + (content.length - text.length),
   ]
 }
 
