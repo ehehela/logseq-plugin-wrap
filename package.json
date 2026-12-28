@@ -1,6 +1,7 @@
 {
   "name": "logseq-plugin-wrap",
   "version": "0.10.3",
+  "title": "Text Wrapper Rev",
   "main": "dist/index.html",
   "logseq": {
     "id": "_sethyuan-logseq-wrap",
