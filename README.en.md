@@ -8,7 +8,7 @@ Text Wrapper Rev continues [Text Wrapper](https://github.com/sethyuan/logseq-plu
 
 ## Usage
 
-[Watch the demo video](./docs/demo.mp4)
+https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 
 ![demo](./docs/demo.gif)
 

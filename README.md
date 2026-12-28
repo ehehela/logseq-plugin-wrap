@@ -8,7 +8,7 @@
 
 ## 使用展示
 
-[观看演示视频](./docs/demo.mp4)
+https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 
 ![demo](./docs/demo.gif)
 
