@@ -17,6 +17,10 @@ Text Wrapper Rev continues [Text Wrapper](https://github.com/sethyuan/logseq-plu
 - [User configuration](docs/config.en.md) · [OG configuration](docs/config.en.md#logseq-og) · [DB configuration](docs/config.en.md#logseq-db)
 - [Customize the toolbar and text styles](docs/styles.en.md)
 
+## Compatibility with Text Wrapper Plus
+
+[Text Wrapper Plus](https://github.com/Hugh-Afterlight/logseq-plugin-wrap) v0.8.5 in the Logseq Marketplace supports OG only. You can install it alongside Text Wrapper Rev, but enable only one at a time. Both plugins use the same toolbar ID and share some CSS rules, so enabling both can cause one to overwrite the other’s buttons or styles.
+
 ## About builtin "Remove formatting"
 
 Due to technical reason, nested formatting is not cleared completely, you can try to perform multiple removings in this case.

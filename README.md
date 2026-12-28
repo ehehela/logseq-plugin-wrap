@@ -17,6 +17,10 @@
 - [用户配置](docs/config.md) · [OG 配置](docs/config.md#logseq-og) · [DB 配置](docs/config.md#logseq-db)
 - [自定义工具栏和文字样式](docs/styles.md)
 
+## 与 Text Wrapper Plus 的兼容性
+
+Logseq 插件市场中的 [Text Wrapper Plus](https://github.com/Hugh-Afterlight/logseq-plugin-wrap) v0.8.5 仅支持 OG。它可以与 Text Wrapper Rev 同时安装，但两者不能同时启用。两款插件共用工具栏标识和部分 CSS 规则，同时启用可能导致按钮被覆盖或样式冲突。
+
 ## 关于内置的去除格式化
 
 出于技术原因，嵌套的格式不会被去除干净，这种情况下你可以尝试多次去除。
