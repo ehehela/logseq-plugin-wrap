@@ -9,7 +9,8 @@
   },
   "scripts": {
     "build": "rollup -c",
-    "clean": "rm -rf dist"
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "package": "npm run clean && npm run build && pwsh -NoProfile -File scripts/package.ps1"
   },
   "dependencies": {
     "@logseq/libs": "0.0.17",
