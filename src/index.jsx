@@ -16,20 +16,7 @@ async function main() {
 
   await setup({ builtinTranslations: { "zh-CN": zhCN } })
 
-  const api = parent.logseq?.api
-  if (!api) throw new Error("Logseq host API is unavailable")
-  // The plugin can start before the desktop client opens its first graph.
-  if (api.check_current_is_db_graph && !api.get_current_graph()) {
-    await new Promise((resolve) => {
-      const stop = logseq.App.onCurrentGraphChanged(() => {
-        if (api.get_current_graph()) {
-          stop()
-          resolve()
-        }
-      })
-    })
-  }
-  const isDb = (await api.check_current_is_db_graph?.()) === true
+  const isDb = await isCurrentDbGraph()
   const definitions = await getDefinitions(isDb)
 
   provideStyles(isDb)
@@ -114,6 +101,36 @@ async function main() {
   }
 
   console.log("#wrap loaded")
+}
+
+async function isCurrentDbGraph() {
+  // Recheck after subscribing in case the first graph opened in between.
+  if (!(await logseq.App.getCurrentGraph())) {
+    await new Promise((resolve, reject) => {
+      const checkGraph = async () => {
+        try {
+          if (await logseq.App.getCurrentGraph()) {
+            stop()
+            resolve()
+          }
+        } catch (error) {
+          stop()
+          reject(error)
+        }
+      }
+      const stop = logseq.App.onCurrentGraphChanged(checkGraph)
+      checkGraph()
+    })
+  }
+  try {
+    return (await logseq.App.checkCurrentIsDbGraph()) === true
+  } catch (error) {
+    // Logseq OG 1.0.0 rejects this SDK call.
+    if (error?.message !== "Not existed method #checkCurrentIsDbGraph") {
+      throw error
+    }
+    return false
+  }
 }
 
 function provideStyles(isDb) {
