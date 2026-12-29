@@ -6,6 +6,17 @@
 
 Open Text Wrapper Rev settings from the Logseq Plugins page and choose the configuration for your client. The plugin does not automatically rewrite notes imported from OG.
 
+## Shared settings for OG and DB
+
+Defining any `wrap-*`, `repl-*`, or `group-*` rule replaces the entire default set. Include each default rule you want to keep in your configuration.
+
+- `toolbar`: You can set it to `false` if you don't want to use the toolbar.
+- `toolbarShortcut`: An optional shortcut to toggle the toolbar visibility.
+- `wrap-*`: Your custom wrappings are defined here. Nonempty `binding` values must be unique. `template` defines how you want the selected text to be wrapped, `$^` represents the selected text. You can run a plugin command via `pluginCommand` and its result is represented by `$%`.
+- `repl-*`: Your custom replacements are defined here. Nonempty `binding` values must be unique. `regex` is the regular expression used to match text that you want to replace to, `replacement` defines what to replace the match with.
+- `group-*`: You can combine multiple commands into a same group using this setting (They'll show together in the toolbar).
+- `icon` supplies the SVG shape. Set `iconColor` to a CSS color such as `"#7040a0"` or `"var(--my-purple)"`. Omit it to follow the Logseq text color. SVG fill and stroke colors in the [original plugin](https://github.com/sethyuan/logseq-plugin-wrap) configuration no longer determine the icon color. Set `iconColor` to keep the previous color.
+
 ## Logseq OG
 
 **Configuration for Logseq OG (DB users should use the [DB configuration](#logseq-db) instead).**
@@ -180,6 +191,8 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
 
 **Configuration for Logseq DB (OG users should use the [OG configuration](#logseq-og) instead).**
 
+Keep `"db": true` on the DB rules shown below so the plugin escapes quotation marks and other special characters and recognizes the markup when removing formatting.
+
 ```json
 {
   "disabled": false,
@@ -350,13 +363,3 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   }
 }
 ```
-
-Defining any `wrap-*`, `repl-*`, or `group-*` rule replaces the entire default set. Include each default rule you want to keep in your configuration.
-
-- `toolbar`: You can set it to `false` if you don't want to use the toolbar.
-- `toolbarShortcut`: An optional shortcut to toggle the toolbar visibility.
-- `wrap-*`: Your custom wrappings are defined here. Nonempty `binding` values must be unique. `template` defines how you want the selected text to be wrapped, `$^` represents the selected text. You can run a plugin command via `pluginCommand` and its result is represented by `$%`.
-- `repl-*`: Your custom replacements are defined here. Nonempty `binding` values must be unique. `regex` is the regular expression used to match text that you want to replace to, `replacement` defines what to replace the match with.
-- `group-*`: You can combine multiple commands into a same group using this setting (They'll show together in the toolbar).
-- Keep `"db": true` on the DB rules shown above so the plugin escapes quotation marks and other special characters and recognizes the markup when removing formatting.
-- `icon` supplies the SVG shape. Set `iconColor` to a CSS color such as `"#7040a0"` or `"var(--my-purple)"`. Omit it to follow the Logseq text color. SVG fill and stroke colors in the [original plugin](https://github.com/sethyuan/logseq-plugin-wrap) configuration no longer determine the icon color. Set `iconColor` to keep the previous color.

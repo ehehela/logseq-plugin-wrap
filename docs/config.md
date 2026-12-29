@@ -6,6 +6,17 @@
 
 在 Logseq 的插件页面打开 Text Wrapper Rev 的设置，按客户端版本选择下方配置。插件不会自动改写从 OG 导入的旧笔记。
 
+## OG 和 DB 共用的配置规则
+
+只要配置了任意 `wrap-*`、`repl-*` 或 `group-*` 规则，插件就会用自定义规则替换整套默认规则。要保留默认命令，请将对应规则一并写入配置。
+
+- `toolbar`: 不想用工具栏可以设置为`false`。
+- `toolbarShortcut`: 设置一个可选快捷键，控制是否显示工具栏。
+- `wrap-*`: 自定义的文字包围都定义在这里。非空的 `binding`（快捷键）不能重复。`template` 是你包围文字的模板，里面的 `$^` 代表原本被选中的文字。可以通过 `pluginCommand` 设定一个插件命令去执行，`$%` 代表插件命令的返回值。
+- `repl-*`: 自定义的文字替换都定义在这里。非空的 `binding`（快捷键）不能重复。`regex` 是替换规则的正则表达式，`replacement` 描述了要将正则表达式匹配到的文字替换为什么。
+- `group-*`: 将多个定义放在同一个组里即可将多个命令在工具条上组合在一起。
+- `icon` 提供 SVG 图标的形状。可选的 `iconColor` 指定颜色，例如 `"#7040a0"` 或 `"var(--my-purple)"`。省略时跟随 Logseq 正文颜色。[原版插件](https://github.com/sethyuan/logseq-plugin-wrap)的配置中 SVG 的填充色和描边色不再决定图标颜色。想保留原色，请补上 `iconColor`。
+
 ## Logseq OG
 
 **适用于 Logseq OG 的配置（Logseq DB 用户请使用 [DB 配置](#logseq-db)）。**
@@ -180,6 +191,8 @@
 
 **适用于 Logseq DB 的配置（Logseq OG 用户请使用 [OG 配置](#logseq-og)）。**
 
+在 DB 配置中保留示例里的 `"db": true`，让插件转义标记中的引号等字符，并在去除格式时识别这些标记。
+
 ```json
 {
   "disabled": false,
@@ -350,13 +363,3 @@
   }
 }
 ```
-
-只要配置了任意 `wrap-*`、`repl-*` 或 `group-*` 规则，插件就会用自定义规则替换整套默认规则。要保留默认命令，请将对应规则一并写入配置。
-
-- `toolbar`: 不想用工具栏可以设置为`false`。
-- `toolbarShortcut`: 设置一个可选快捷键，控制是否显示工具栏。
-- `wrap-*`: 自定义的文字包围都定义在这里。非空的 `binding`（快捷键）不能重复。`template` 是你包围文字的模板，里面的 `$^` 代表原本被选中的文字。可以通过 `pluginCommand` 设定一个插件命令去执行，`$%` 代表插件命令的返回值。
-- `repl-*`: 自定义的文字替换都定义在这里。非空的 `binding`（快捷键）不能重复。`regex` 是替换规则的正则表达式，`replacement` 描述了要将正则表达式匹配到的文字替换为什么。
-- `group-*`: 将多个定义放在同一个组里即可将多个命令在工具条上组合在一起。
-- 在 DB 配置中保留示例里的 `"db": true`，让插件转义标记中的引号等字符，并在去除格式时识别这些标记。
-- `icon` 提供 SVG 图标的形状。可选的 `iconColor` 指定颜色，例如 `"#7040a0"` 或 `"var(--my-purple)"`。省略时跟随 Logseq 正文颜色。[原版插件](https://github.com/sethyuan/logseq-plugin-wrap)的配置中 SVG 的填充色和描边色不再决定图标颜色。想保留原色，请补上 `iconColor`。
