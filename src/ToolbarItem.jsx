@@ -1,4 +1,4 @@
-export function ToolbarItem({ key, label, icon, action }) {
+export function ToolbarItem({ key, label, icon, iconColor = "currentColor", action }) {
   return (
     <div
       key={key}
@@ -6,9 +6,14 @@ export function ToolbarItem({ key, label, icon, action }) {
       onMouseDown={(e) => action(e, key)}
       title={label}
     >
-      <img
-        src={`data:image/svg+xml;utf8,${encodeURIComponent(icon)}`}
-        alt={label}
+      <span
+        class="kef-wrap-tb-icon"
+        role="img"
+        aria-label={label}
+        style={{
+          backgroundColor: iconColor,
+          maskImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(icon)}")`,
+        }}
       />
     </div>
   )

@@ -2,7 +2,7 @@
 
 # 自定义工具栏样式
 
-以下工具栏样式适用于 Logseq OG 和 DB。将需要的规则放入 Logseq 的 `custom.css`。主工具栏和子菜单共用背景变量，亮色模式使用 `#333e`，暗色模式使用 `#777e`。
+以下工具栏样式适用于 Logseq OG 和 DB。将需要的规则放入 Logseq 的 `custom.css`。主工具栏和子菜单默认使用主题的次级背景色，悬停时使用主背景色，普通图标跟随正文颜色。以下示例用 `--kef-wrap-tb-bg` 自定义明暗背景。
 
 ```css
 /* 工具栏的背景色 */
@@ -24,11 +24,11 @@
 
 /* 这里是工具栏上按钮在有鼠标悬浮时的样式 */
 .kef-wrap-tb-item:hover {
-  filter: drop-shadow(0 0 3px #fff);
+  background: var(--ls-primary-background-color);
 }
 
 /* 这里可以定义svg图标的样式 */
-.kef-wrap-tb-item img {
+.kef-wrap-tb-icon {
   width: 20px;
   height: 20px;
 }
@@ -36,7 +36,26 @@
 
 ## 高亮、下划线与文字色
 
-普通黄色高亮在两版中都使用 `mark`。该选择器也会影响其他高亮。
+在 Logseq 的 `custom.css` 中覆盖下方的 CSS 变量，可以同时调整工具栏图标和笔记中的对应样式。例如，将 `--kef-wrap-hl-green` 设为 `#e5d5ff`，绿色高亮按钮和笔记中的绿色高亮背景都会变成浅紫色。只想调整暗色模式时，把该变量放在 `:root.dark` 中。
+
+如果只想改笔记里的颜色，可以直接覆盖下方 OG 或 DB 示例中的正文选择器。此时工具栏图标仍使用对应变量的色值。
+
+插件用全局 `mark` 规则设置普通高亮的背景色和文字色，手动输入的 `==重点==` 也会受影响。红、绿、蓝高亮有各自的规则，修改 `--kef-wrap-hl-yellow` 不会改变这三种高亮的背景色。
+
+```css
+:root {
+  --kef-wrap-hl-yellow: #fef3ac;
+  --kef-wrap-hl-red: #ffc7c7;
+  --kef-wrap-hl-green: #ccffc1;
+  --kef-wrap-hl-blue: #abdfff;
+  --kef-wrap-underline-red: #e20f0f;
+  --kef-wrap-underline-green: #1ac407;
+  --kef-wrap-underline-blue: #0764c4;
+  --kef-wrap-text-red: #e20f0f;
+  --kef-wrap-text-green: #1ac21a;
+  --kef-wrap-text-blue: #104de0;
+}
+```
 
 ### Logseq OG
 
@@ -44,7 +63,7 @@
 
 ```css
 mark {
-  background: #fef3ac !important;
+  background: var(--kef-wrap-hl-yellow) !important;
   color: #262626 !important;
 }
 span[data-ref="#red"],
@@ -59,19 +78,19 @@ span[data-ref="_blue"] {
   display: none;
 }
 span[data-ref="#red"] + mark {
-  background: #ffc7c7 !important;
+  background: var(--kef-wrap-hl-red) !important;
   color: #262626 !important;
 }
 span[data-ref="#green"] + mark {
-  background: #ccffc1 !important;
+  background: var(--kef-wrap-hl-green) !important;
   color: #262626 !important;
 }
 span[data-ref="#blue"] + mark {
-  background: #abdfff !important;
+  background: var(--kef-wrap-hl-blue) !important;
   color: #262626 !important;
 }
 span[data-ref="_red"] + mark {
-  text-decoration: underline 2px solid #e20f0f !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-red) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -80,7 +99,7 @@ span[data-ref="_red"] + mark {
   color: unset !important;
 }
 span[data-ref="_green"] + mark {
-  text-decoration: underline 2px solid #1ac407 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-green) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -89,7 +108,7 @@ span[data-ref="_green"] + mark {
   color: unset !important;
 }
 span[data-ref="_blue"] + mark {
-  text-decoration: underline 2px solid #0764c4 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-blue) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -98,19 +117,19 @@ span[data-ref="_blue"] + mark {
   color: unset !important;
 }
 span[data-ref="$red"] + mark {
-  color: #e20f0f !important;
+  color: var(--kef-wrap-text-red) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
 }
 span[data-ref="$green"] + mark {
-  color: #1ac21a !important;
+  color: var(--kef-wrap-text-green) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
 }
 span[data-ref="$blue"] + mark {
-  color: #104de0 !important;
+  color: var(--kef-wrap-text-blue) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
@@ -123,14 +142,14 @@ span[data-ref="$blue"] + mark {
 
 ```css
 mark.kef-wrap-hl-green {
-  background: #ccffc1 !important;
+  background: var(--kef-wrap-hl-green) !important;
   color: #262626 !important;
 }
 u.kef-wrap-underline-green {
-  text-decoration: underline 2px solid #1ac407 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-green) !important;
 }
 mark.kef-wrap-text-green {
-  color: #1ac21a !important;
+  color: var(--kef-wrap-text-green) !important;
   background: unset !important;
 }
 ```

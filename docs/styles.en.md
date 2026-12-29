@@ -2,7 +2,7 @@
 
 # Toolbar style customization
 
-These toolbar rules work in Logseq OG and DB. Add the rules you want to Logseq’s `custom.css`. The toolbar and its submenus share a background variable that defaults to `#333e` in light mode and `#777e` in dark mode.
+These toolbar rules work in Logseq OG and DB. Add the rules you want to Logseq’s `custom.css`. The toolbar and its submenus use the theme’s secondary background, with the primary background on hover. Ordinary icons follow the text color. This example overrides the light and dark backgrounds with `--kef-wrap-tb-bg`.
 
 ```css
 /* Toolbar's background color */
@@ -24,11 +24,11 @@ These toolbar rules work in Logseq OG and DB. Add the rules you want to Logseq�
 
 /* Here goes styles for toolbar buttons when hovered */
 .kef-wrap-tb-item:hover {
-  filter: drop-shadow(0 0 3px #fff);
+  background: var(--ls-primary-background-color);
 }
 
 /* Here you can define styles for the svg icon */
-.kef-wrap-tb-item img {
+.kef-wrap-tb-icon {
   width: 20px;
   height: 20px;
 }
@@ -36,7 +36,26 @@ These toolbar rules work in Logseq OG and DB. Add the rules you want to Logseq�
 
 ## Highlights, underlines, and text colors
 
-Both versions use `mark` for ordinary yellow highlights. This selector also affects other highlights.
+Override the CSS variables below in Logseq’s `custom.css` to change both the toolbar icon and the corresponding style in your notes. For example, setting `--kef-wrap-hl-green` to `#e5d5ff` turns the green highlight icon and the highlighted background in your notes light purple. For dark mode only, set the variable inside `:root.dark`.
+
+To change only the color in your notes, override the relevant selector in the OG or DB example below. The toolbar icon will still use the color defined by the variable.
+
+The plugin uses a global `mark` rule for the background and text colors of ordinary highlights, including `==Key point==` entered manually. Red, green, and blue highlights have their own rules, so changing `--kef-wrap-hl-yellow` leaves their backgrounds unchanged.
+
+```css
+:root {
+  --kef-wrap-hl-yellow: #fef3ac;
+  --kef-wrap-hl-red: #ffc7c7;
+  --kef-wrap-hl-green: #ccffc1;
+  --kef-wrap-hl-blue: #abdfff;
+  --kef-wrap-underline-red: #e20f0f;
+  --kef-wrap-underline-green: #1ac407;
+  --kef-wrap-underline-blue: #0764c4;
+  --kef-wrap-text-red: #e20f0f;
+  --kef-wrap-text-green: #1ac21a;
+  --kef-wrap-text-blue: #104de0;
+}
+```
 
 ### Logseq OG
 
@@ -44,7 +63,7 @@ In OG, selecting “Key point” and clicking Green highlight inserts `[[#green]
 
 ```css
 mark {
-  background: #fef3ac !important;
+  background: var(--kef-wrap-hl-yellow) !important;
   color: #262626 !important;
 }
 span[data-ref="#red"],
@@ -59,19 +78,19 @@ span[data-ref="_blue"] {
   display: none;
 }
 span[data-ref="#red"] + mark {
-  background: #ffc7c7 !important;
+  background: var(--kef-wrap-hl-red) !important;
   color: #262626 !important;
 }
 span[data-ref="#green"] + mark {
-  background: #ccffc1 !important;
+  background: var(--kef-wrap-hl-green) !important;
   color: #262626 !important;
 }
 span[data-ref="#blue"] + mark {
-  background: #abdfff !important;
+  background: var(--kef-wrap-hl-blue) !important;
   color: #262626 !important;
 }
 span[data-ref="_red"] + mark {
-  text-decoration: underline 2px solid #e20f0f !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-red) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -80,7 +99,7 @@ span[data-ref="_red"] + mark {
   color: unset !important;
 }
 span[data-ref="_green"] + mark {
-  text-decoration: underline 2px solid #1ac407 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-green) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -89,7 +108,7 @@ span[data-ref="_green"] + mark {
   color: unset !important;
 }
 span[data-ref="_blue"] + mark {
-  text-decoration: underline 2px solid #0764c4 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-blue) !important;
   text-underline-position: under !important;
   text-underline-offset: 2px;
   padding: 0;
@@ -98,19 +117,19 @@ span[data-ref="_blue"] + mark {
   color: unset !important;
 }
 span[data-ref="$red"] + mark {
-  color: #e20f0f !important;
+  color: var(--kef-wrap-text-red) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
 }
 span[data-ref="$green"] + mark {
-  color: #1ac21a !important;
+  color: var(--kef-wrap-text-green) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
 }
 span[data-ref="$blue"] + mark {
-  color: #104de0 !important;
+  color: var(--kef-wrap-text-blue) !important;
   background: unset !important;
   padding: 0;
   border-radius: 0;
@@ -123,14 +142,14 @@ These examples use green. Replace `green` in the class names with `red` or `blue
 
 ```css
 mark.kef-wrap-hl-green {
-  background: #ccffc1 !important;
+  background: var(--kef-wrap-hl-green) !important;
   color: #262626 !important;
 }
 u.kef-wrap-underline-green {
-  text-decoration: underline 2px solid #1ac407 !important;
+  text-decoration: underline 2px solid var(--kef-wrap-underline-green) !important;
 }
 mark.kef-wrap-text-green {
-  color: #1ac21a !important;
+  color: var(--kef-wrap-text-green) !important;
   background: unset !important;
 }
 ```

@@ -77,12 +77,88 @@ async function verify(debugLog) {
       console.log('Passed: command palette ' + label);
     }
 
+    async function iconStyle(labels) {
+      return evaluate(`(() => {
+        const button = ${buttons}.find(node => ${JSON.stringify(labels)}.includes(node.title));
+        const icon = button.querySelector('.kef-wrap-tb-icon');
+        const style = getComputedStyle(icon);
+        return { color: style.backgroundColor, mask: style.maskImage !== 'none' };
+      })()`);
+    }
+
+    async function verifyToolbarTheme() {
+      const toolbar = '#kef-wrap-toolbar';
+      const readTheme = () => evaluate(`(() => {
+        const root = document.documentElement;
+        const bar = document.querySelector('${toolbar}');
+        const style = getComputedStyle(bar);
+        const menu = getComputedStyle(bar.querySelector('.kef-wrap-tb-itemlist'));
+        const palette = getComputedStyle(root);
+        return { dark: root.classList.contains('dark'), background: style.backgroundColor,
+          menu: menu.backgroundColor, foreground: style.color,
+          themeBackground: palette.getPropertyValue('--ls-secondary-background-color').trim(),
+          themeForeground: palette.getPropertyValue('--ls-primary-text-color').trim() };
+      })()`);
+      const initial = await readTheme();
+      for (const dark of [!initial.dark, initial.dark]) {
+        await evaluate(`parent.logseq.api.set_theme_mode('${dark ? 'dark' : 'light'}')`);
+        await waitFor(async () => (await readTheme()).dark === dark, 'theme switch');
+        const theme = await readTheme();
+        assert.equal(theme.dark, dark);
+        console.log(`Toolbar theme: ${dark ? 'dark' : 'light'} ${theme.background} / ${theme.foreground}`);
+        assert.equal(theme.background, theme.menu);
+        assert.equal((await iconStyle(bold)).color, theme.foreground);
+        const colors = await evaluate(`(() => {
+          const probe = document.createElement('span');
+          document.body.append(probe);
+          probe.style.backgroundColor = 'var(--ls-secondary-background-color)';
+          probe.style.color = 'var(--ls-primary-text-color)';
+          const style = getComputedStyle(probe);
+          const result = [style.backgroundColor, style.color];
+          probe.remove();
+          return result;
+        })()`);
+        if (theme.themeBackground) assert.equal(theme.background, colors[0]);
+        if (theme.themeForeground) assert.equal(theme.foreground, colors[1]);
+      }
+      const icons = await evaluate(`${buttons}.map(button => {
+        const icon = button.querySelector('.kef-wrap-tb-icon');
+        const style = getComputedStyle(icon);
+        return style.maskImage !== 'none' && style.maskMode === 'alpha' &&
+          icon.offsetWidth === 20 && icon.offsetHeight === 20;
+      })`);
+      assert.ok(icons.every(Boolean));
+      await evaluate("document.documentElement.style.setProperty('--kef-wrap-tb-bg', '#123456')");
+      const overridden = await readTheme();
+      assert.equal(overridden.background, 'rgb(18, 52, 86)');
+      assert.equal(overridden.menu, overridden.background);
+      await evaluate("document.documentElement.style.removeProperty('--kef-wrap-tb-bg')");
+      console.log('Passed: light and dark themes, icon masks and toolbar override');
+    }
+
     await waitFor(() => evaluate(activeGraph), graph);
     await waitFor(() => hasButton(cloze), 'the default plugin toolbar');
     assert.equal(await evaluate('parent.logseq.api.check_current_is_db_graph()'), true);
     assert.equal(await hasButton(['Annotate', '标注']), false);
     assert.equal(await evaluate(buttons + '.length'), 21);
+    await verifyToolbarTheme();
     await editSample(original);
+    const point = await waitFor(() => evaluate(`(() => {
+      const editor = document.activeElement;
+      editor.setSelectionRange(7, 13);
+      document.dispatchEvent(new Event('selectionchange'));
+      const bar = document.querySelector('#kef-wrap-toolbar');
+      if (getComputedStyle(bar).opacity !== '1') return null;
+      const first = bar.querySelector('.kef-wrap-tb-item');
+      const { x, y, width, height } = first.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    })()`), 'visible toolbar');
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
+    await waitFor(() => evaluate(`(() => {
+      const menu = document.querySelector('#kef-wrap-toolbar .kef-wrap-tb-itemlist');
+      return menu.getBoundingClientRect().height > 0 && menu.querySelector('.kef-wrap-tb-icon').getBoundingClientRect().height > 0;
+    })()`), 'visible submenu icons');
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
     await apply(removeFormatting, '[:mark {:class "kef-wrap-text-blue"} "sample"]', plain);
     await apply(bold, 'sample', 'prefix **sample** suffix');
     await shortcut('X');
@@ -111,22 +187,34 @@ async function verify(debugLog) {
     for (const [labels, markup] of cases) {
       await apply(labels, 'sample', `prefix ${markup} suffix`);
       const className = markup.match(/class "([^"]+)"/)?.[1];
-      if (className) {
+      const yellow = markup === '==sample==';
+      if (className || yellow) {
         await evaluate(`${plugin}.Editor.exitEditingMode()`);
         const style = await waitFor(() => evaluate(`(() => {
-          const node = document.querySelector('.${className}');
+          const node = document.querySelector('${yellow ? '.block-content.inline mark' : '.' + className}');
           if (!node || node.textContent !== 'sample') return null;
-          const { color, backgroundColor, textDecorationLine, fontStyle, textAlign } = getComputedStyle(node);
+          const { color, backgroundColor, textDecorationLine, textDecorationColor, fontStyle, textAlign } = getComputedStyle(node);
           const { x, y, width, height } = node.getBoundingClientRect();
-          return { color, backgroundColor, textDecorationLine, fontStyle, textAlign, x: x + width / 2, y: y + height / 2 };
+          return { color, backgroundColor, textDecorationLine, textDecorationColor, fontStyle, textAlign, x: x + width / 2, y: y + height / 2 };
         })()`), className + ' rendering');
-        if (className.includes('-hl-')) assert.notEqual(style.backgroundColor, 'rgba(0, 0, 0, 0)');
-        if (className.includes('-underline-')) assert.equal(style.textDecorationLine, 'underline');
-        if (className.endsWith('-caption')) {
+        if (yellow || /-(hl|text|underline)-/.test(className)) {
+          const expected = yellow || className.includes('-hl-') ? style.backgroundColor :
+            className.includes('-underline-') ? style.textDecorationColor : style.color;
+          assert.equal((await iconStyle(labels)).color, expected, labels[0] + ' icon color');
+          if (className === 'kef-wrap-underline-green') {
+            await evaluate("document.documentElement.style.setProperty('--kef-wrap-underline-green', '#123456')");
+            assert.equal((await iconStyle(labels)).color, 'rgb(18, 52, 86)');
+            assert.equal(await evaluate("getComputedStyle(document.querySelector('.kef-wrap-underline-green')).textDecorationColor"), 'rgb(18, 52, 86)');
+            await evaluate("document.documentElement.style.removeProperty('--kef-wrap-underline-green')");
+          }
+        }
+        if (className?.includes('-hl-')) assert.notEqual(style.backgroundColor, 'rgba(0, 0, 0, 0)');
+        if (className?.includes('-underline-')) assert.equal(style.textDecorationLine, 'underline');
+        if (className?.endsWith('-caption')) {
           assert.equal(style.textAlign, 'center');
           assert.equal(style.fontStyle, 'italic');
         }
-        if (className.endsWith('-cloze')) {
+        if (className?.endsWith('-cloze')) {
           assert.equal(style.color, 'rgba(0, 0, 0, 0)');
           await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: style.x, y: style.y });
           await waitFor(() => evaluate("getComputedStyle(document.querySelector('.kef-wrap-cloze')).color !== 'rgba(0, 0, 0, 0)'"), 'cloze hover');
@@ -162,9 +250,10 @@ async function verify(debugLog) {
     })()`), 'parent image centered by its caption');
     console.log('Passed: parent image alignment');
 
+    const customIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="red" stroke-width="2"/></svg>';
     const settings = {
-      'repl-db-smoke': { label: regex, regex: 'sample', replacement: 'changed', icon: '<svg/>' },
-      'wrap-custom': { label: customWrap, template: '《$^》', icon: '<svg/>' },
+      'repl-db-smoke': { label: regex, regex: 'sample', replacement: 'changed', icon: customIcon },
+      'wrap-custom': { label: customWrap, template: '《$^》', icon: customIcon, iconColor: '#7040a0' },
     };
     await evaluate(`${plugin}.updateSettings(${JSON.stringify(settings)})`);
     const settingsFile = path.join(path.dirname(debugLog), 'home', '.logseq', 'settings',
@@ -196,6 +285,10 @@ async function verify(debugLog) {
     for (const type of ['keyDown', 'keyUp']) {
       await send('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     }
+    const customStyle = await iconStyle([customWrap]);
+    assert.equal(customStyle.color, 'rgb(112, 64, 160)');
+    assert.ok(customStyle.mask);
+    assert.equal((await iconStyle([regex])).color, await evaluate("getComputedStyle(document.querySelector('#kef-wrap-toolbar')).color"));
     await editSample(clozed);
     await apply([regex], 'sample', 'prefix  {{cloze changed}} suffix');
     await apply([customWrap], 'changed', 'prefix  {{cloze 《changed》}} suffix');

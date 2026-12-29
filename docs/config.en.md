@@ -33,7 +33,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "binding": "",
       "pluginCommand": "logseq-long-form.models.createMetaBlock",
       "template": "[$^]((($%)))",
-      "icon": "<svg t=\"1694574701157\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"3113\" width=\"200\" height=\"200\"><path d=\"M511.973 144.799c-234.814 0-425.17 164.414-425.17 367.23 0 74.25 25.543 143.344 69.438 201.172 17.047 22.426-48.256 151.219-48.256 151.219s158.129-51.371 187.127-36.477c63.49 32.566 137.627 51.258 216.861 51.258 234.869 0 425.225-164.414 425.225-367.172C937.197 309.213 746.842 144.799 511.973 144.799zM301.738 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746 50.746 22.711 50.746 50.746S329.773 562.775 301.738 562.775zM511.973 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746c28.033 0 50.746 22.711 50.746 50.746S540.006 562.775 511.973 562.775zM722.205 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746 50.746 22.711 50.746 50.746S750.24 562.775 722.205 562.775z\" p-id=\"3114\" fill=\"#eeeeee\"></path></svg>"
+      "icon": "<svg t=\"1694574701157\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"3113\" width=\"200\" height=\"200\"><path d=\"M511.973 144.799c-234.814 0-425.17 164.414-425.17 367.23 0 74.25 25.543 143.344 69.438 201.172 17.047 22.426-48.256 151.219-48.256 151.219s158.129-51.371 187.127-36.477c63.49 32.566 137.627 51.258 216.861 51.258 234.869 0 425.225-164.414 425.225-367.172C937.197 309.213 746.842 144.799 511.973 144.799zM301.738 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746 50.746 22.711 50.746 50.746S329.773 562.775 301.738 562.775zM511.973 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746c28.033 0 50.746 22.711 50.746 50.746S540.006 562.775 511.973 562.775zM722.205 562.775c-28.035 0-50.746-22.711-50.746-50.746s22.711-50.746 50.746-50.746 50.746 22.711 50.746 50.746S750.24 562.775 722.205 562.775z\" p-id=\"3114\" fill=\"#eeeeee\"></path></svg>"
     }
   },
   "group-semantic": {
@@ -78,24 +78,28 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-hl": {
     "wrap-yellow-hl": {
+      "iconColor": "var(--kef-wrap-hl-yellow)",
       "label": "Highlight",
       "binding": "",
       "template": "==$^==",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ffe79a\"></path></svg>"
     },
     "wrap-red-hl": {
+      "iconColor": "var(--kef-wrap-hl-red)",
       "label": "Red highlight",
       "binding": "",
       "template": "[[#red]]==$^==",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ffc7c7\"></path></svg>"
     },
     "wrap-green-hl": {
+      "iconColor": "var(--kef-wrap-hl-green)",
       "label": "Green highlight",
       "binding": "",
       "template": "[[#green]]==$^==",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ccffc1\"></path></svg>"
     },
     "wrap-blue-hl": {
+      "iconColor": "var(--kef-wrap-hl-blue)",
       "label": "Blue highlight",
       "binding": "",
       "template": "[[#blue]]==$^==",
@@ -104,18 +108,21 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-underline": {
     "wrap-red-underline": {
+      "iconColor": "var(--kef-wrap-underline-red)",
       "label": "Red underline",
       "binding": "",
       "template": "[[_red]]==$^==",
       "icon": "<svg t=\"1702279166670\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4768\" width=\"200\" height=\"200\"><path d=\"M341.333333 128v384a170.666667 170.666667 0 1 0 341.333334 0V128h85.333333v384a256 256 0 1 1-512 0V128h85.333333zM170.666667 853.333333h682.666666v85.333334H170.666667v-85.333334z\" p-id=\"4769\" fill=\"#f00\"></path></svg>"
     },
     "wrap-green-underline": {
+      "iconColor": "var(--kef-wrap-underline-green)",
       "label": "Green underline",
       "binding": "",
       "template": "[[_green]]==$^==",
       "icon": "<svg t=\"1702279166670\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4768\" width=\"200\" height=\"200\"><path d=\"M341.333333 128v384a170.666667 170.666667 0 1 0 341.333334 0V128h85.333333v384a256 256 0 1 1-512 0V128h85.333333zM170.666667 853.333333h682.666666v85.333334H170.666667v-85.333334z\" p-id=\"4769\" fill=\"#0f0\"></path></svg>"
     },
     "wrap-blue-underline": {
+      "iconColor": "var(--kef-wrap-underline-blue)",
       "label": "Blue underline",
       "binding": "",
       "template": "[[_blue]]==$^==",
@@ -124,18 +131,21 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-text": {
     "wrap-red-text": {
+      "iconColor": "var(--kef-wrap-text-red)",
       "label": "Red text",
       "binding": "",
       "template": "[[$red]]==$^==",
       "icon": "<svg t=\"1643270432116\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"12761\" width=\"200\" height=\"200\"><path d=\"M256 768h512a85.333333 85.333333 0 0 1 85.333333 85.333333v42.666667a85.333333 85.333333 0 0 1-85.333333 85.333333H256a85.333333 85.333333 0 0 1-85.333333-85.333333v-42.666667a85.333333 85.333333 0 0 1 85.333333-85.333333z m0 85.333333v42.666667h512v-42.666667H256z m401.578667-341.333333H366.421333L298.666667 682.666667H213.333333l256.128-640H554.666667l256 640h-85.333334l-67.754666-170.666667z m-33.877334-85.333333L512 145.365333 400.298667 426.666667h223.402666z\" p-id=\"12762\" fill=\"#f00\"></path></svg>"
     },
     "wrap-green-text": {
+      "iconColor": "var(--kef-wrap-text-green)",
       "label": "Green text",
       "binding": "",
       "template": "[[$green]]==$^==",
       "icon": "<svg t=\"1643270432116\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"12761\" width=\"200\" height=\"200\"><path d=\"M256 768h512a85.333333 85.333333 0 0 1 85.333333 85.333333v42.666667a85.333333 85.333333 0 0 1-85.333333 85.333333H256a85.333333 85.333333 0 0 1-85.333333-85.333333v-42.666667a85.333333 85.333333 0 0 1 85.333333-85.333333z m0 85.333333v42.666667h512v-42.666667H256z m401.578667-341.333333H366.421333L298.666667 682.666667H213.333333l256.128-640H554.666667l256 640h-85.333334l-67.754666-170.666667z m-33.877334-85.333333L512 145.365333 400.298667 426.666667h223.402666z\" p-id=\"12762\" fill=\"#0f0\"></path></svg>"
     },
     "wrap-blue-text": {
+      "iconColor": "var(--kef-wrap-text-blue)",
       "label": "Blue text",
       "binding": "",
       "template": "[[$blue]]==$^==",
@@ -232,12 +242,14 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-hl": {
     "wrap-yellow-hl": {
+      "iconColor": "var(--kef-wrap-hl-yellow)",
       "label": "Highlight",
       "binding": "",
       "template": "==$^==",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ffe79a\"></path></svg>"
     },
     "wrap-red-hl": {
+      "iconColor": "var(--kef-wrap-hl-red)",
       "label": "Red highlight",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-red\"} \"$^\"]",
@@ -245,6 +257,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-green-hl": {
+      "iconColor": "var(--kef-wrap-hl-green)",
       "label": "Green highlight",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-green\"} \"$^\"]",
@@ -252,6 +265,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-blue-hl": {
+      "iconColor": "var(--kef-wrap-hl-blue)",
       "label": "Blue highlight",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-blue\"} \"$^\"]",
@@ -261,6 +275,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-underline": {
     "wrap-red-underline": {
+      "iconColor": "var(--kef-wrap-underline-red)",
       "label": "Red underline",
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-red\"} \"$^\"]",
@@ -268,6 +283,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-green-underline": {
+      "iconColor": "var(--kef-wrap-underline-green)",
       "label": "Green underline",
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-green\"} \"$^\"]",
@@ -275,6 +291,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-blue-underline": {
+      "iconColor": "var(--kef-wrap-underline-blue)",
       "label": "Blue underline",
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-blue\"} \"$^\"]",
@@ -284,6 +301,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
   },
   "group-text": {
     "wrap-red-text": {
+      "iconColor": "var(--kef-wrap-text-red)",
       "label": "Red text",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-red\"} \"$^\"]",
@@ -291,6 +309,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-green-text": {
+      "iconColor": "var(--kef-wrap-text-green)",
       "label": "Green text",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-green\"} \"$^\"]",
@@ -298,6 +317,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
       "db": true
     },
     "wrap-blue-text": {
+      "iconColor": "var(--kef-wrap-text-blue)",
       "label": "Blue text",
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-blue\"} \"$^\"]",
@@ -339,3 +359,4 @@ Defining any `wrap-*`, `repl-*`, or `group-*` rule replaces the entire default s
 - `repl-*`: Your custom replacements are defined here. Nonempty `binding` values must be unique. `regex` is the regular expression used to match text that you want to replace to, `replacement` defines what to replace the match with.
 - `group-*`: You can combine multiple commands into a same group using this setting (They'll show together in the toolbar).
 - Keep `"db": true` on the DB rules shown above so the plugin escapes quotation marks and other special characters and recognizes the markup when removing formatting.
+- `icon` supplies the SVG shape. Set `iconColor` to a CSS color such as `"#7040a0"` or `"var(--my-purple)"`. Omit it to follow the Logseq text color. SVG fill and stroke colors in the [original plugin](https://github.com/sethyuan/logseq-plugin-wrap) configuration no longer determine the icon color. Set `iconColor` to keep the previous color.
