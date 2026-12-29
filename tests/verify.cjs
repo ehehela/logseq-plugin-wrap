@@ -82,7 +82,8 @@ async function verify(debugLog) {
         const button = ${buttons}.find(node => ${JSON.stringify(labels)}.includes(node.title));
         const icon = button.querySelector('.kef-wrap-tb-icon');
         const style = getComputedStyle(icon);
-        return { color: style.backgroundColor, mask: style.maskImage !== 'none' };
+        return { color: style.backgroundColor, mask: style.maskImage !== 'none',
+          outline: getComputedStyle(icon.parentElement).filter !== 'none' };
       })()`);
     }
 
@@ -108,6 +109,8 @@ async function verify(debugLog) {
         console.log(`Toolbar theme: ${dark ? 'dark' : 'light'} ${theme.background} / ${theme.foreground}`);
         assert.equal(theme.background, theme.menu);
         assert.equal((await iconStyle(bold)).color, theme.foreground);
+        assert.equal((await iconStyle(bold)).outline, false);
+        assert.equal((await iconStyle(['Highlight', '高亮'])).outline, true);
         const colors = await evaluate(`(() => {
           const probe = document.createElement('span');
           document.body.append(probe);
@@ -200,7 +203,9 @@ async function verify(debugLog) {
         if (yellow || /-(hl|text|underline)-/.test(className)) {
           const expected = yellow || className.includes('-hl-') ? style.backgroundColor :
             className.includes('-underline-') ? style.textDecorationColor : style.color;
-          assert.equal((await iconStyle(labels)).color, expected, labels[0] + ' icon color');
+          const icon = await iconStyle(labels);
+          assert.equal(icon.color, expected, labels[0] + ' icon color');
+          assert.ok(icon.outline, labels[0] + ' icon outline');
           if (className === 'kef-wrap-underline-green') {
             await evaluate("document.documentElement.style.setProperty('--kef-wrap-underline-green', '#123456')");
             assert.equal((await iconStyle(labels)).color, 'rgb(18, 52, 86)');
@@ -288,6 +293,8 @@ async function verify(debugLog) {
     const customStyle = await iconStyle([customWrap]);
     assert.equal(customStyle.color, 'rgb(112, 64, 160)');
     assert.ok(customStyle.mask);
+    assert.ok(customStyle.outline);
+    assert.equal((await iconStyle([regex])).outline, false);
     assert.equal((await iconStyle([regex])).color, await evaluate("getComputedStyle(document.querySelector('#kef-wrap-toolbar')).color"));
     await editSample(clozed);
     await apply([regex], 'sample', 'prefix  {{cloze changed}} suffix');

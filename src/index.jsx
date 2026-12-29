@@ -183,6 +183,11 @@ function provideStyles(isDb) {
     .kef-wrap-tb-item:hover {
       background: var(--ls-primary-background-color, transparent);
     }
+    .kef-wrap-tb-outline {
+      display: inline-block;
+      line-height: 0;
+      filter: drop-shadow(0 0 0.5px currentColor);
+    }
     .kef-wrap-tb-icon {
       display: inline-block;
       mask-position: center;
