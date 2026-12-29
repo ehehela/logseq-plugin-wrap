@@ -432,7 +432,10 @@ async function getDefinitions(isDb) {
       }
     })
 
-  if (ret.length > 0) return ret
+  if (ret.length > 0) {
+    if (isDb) return ret
+    return ret.filter(({ key, regex }) => key !== "repl-migrate-og" || regex)
+  }
 
   const { preferredFormat } = await logseq.App.getUserConfigs()
   const defaults = [
@@ -650,12 +653,21 @@ async function getDefinitions(isDb) {
     for (const item of group.items) {
       const mark = dbMarks[item.key]
       if (mark) {
-        item.template = `[:${mark.tag} {:class "${mark.className}"} "$^"]`
+        item.template = dbTemplate(mark)
         item.db = true
       }
     }
   }
+  defaults.splice(defaults.length - 1, 0, {
+    key: "repl-migrate-og",
+    label: t("Migrate OG styles"),
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7h15l-4-4m4 4-4 4M3 17h15m-5-4 5 4-5 4"/></svg>',
+  })
   return defaults
+}
+
+function dbTemplate({ tag, className }) {
+  return `[:${tag} {:class "${className}"} "$^"]`
 }
 
 const dbMarks = {
@@ -677,6 +689,46 @@ const dbMarkPattern = new RegExp(
     .join("|"),
   "g",
 )
+
+const ogStyles = {
+  caption: "wrap-caption",
+  cloze: "wrap-cloze2",
+  ...Object.fromEntries(["red", "green", "blue"].flatMap((color) => [
+    [color, `wrap-${color}-hl`],
+    [`_${color}`, `wrap-${color}-underline`],
+    [`$${color}`, `wrap-${color}-text`],
+  ])),
+}
+
+// Treat existing DB marks as single tokens, even when their strings contain ==.
+const migrationTokens = new RegExp(
+  `\\[\\[(?:(?:HashTag-|#)(red|green|blue|caption|cloze)|([_$](?:red|green|blue)))\\]\\]==|==|${dbMarkPattern.source}`,
+  "g",
+)
+
+function migrateOgStyles(before, selection, after, start) {
+  const stack = []
+  let result = ""
+  let offset = 0
+  for (const token of selection.matchAll(migrationTokens)) {
+    const name = token[1] ?? token[2]
+    if (name) {
+      if (stack.length) stack.at(-1).nested = true
+      stack.push({ name, start: token.index, content: token.index + token[0].length })
+    } else if (token[0] === "==" && stack.length) {
+      const opening = stack.pop()
+      if (opening.nested) continue
+      const value = selection.slice(opening.content, token.index)
+      const template = dbTemplate(dbMarks[ogStyles[opening.name]])
+      result += selection.slice(offset, opening.start)
+      result += template.replace('"$^"', () => JSON.stringify(value))
+      offset = token.index + 2
+    }
+  }
+  if (!offset) return null
+  result += selection.slice(offset)
+  return [before + result + after, start, start + result.length]
+}
 
 function clearDbFormatting(before, selection, after, start, end, regex, replacement) {
   const clear = (text) => text.replace(new RegExp(regex, "g"), replacement)
@@ -712,7 +764,9 @@ function registerModel(
   model,
   { key, template, pluginCommand, regex, replacement, db },
 ) {
-  if (key.startsWith("wrap-")) {
+  if (key === "repl-migrate-og" && !regex) {
+    model[key] = () => updateBlockText(migrateOgStyles)
+  } else if (key.startsWith("wrap-")) {
     model[key] = () => updateBlockText(wrap, template, pluginCommand, db)
   } else if (key.startsWith("repl-")) {
     model[key] = () => updateBlockText(db ? clearDbFormatting : repl, regex, replacement)
@@ -735,7 +789,7 @@ async function updateBlockText(producer, ...args) {
   const before = textarea.value.substring(0, start)
   const selection = textarea.value.substring(start, end)
   const after = textarea.value.substring(end)
-  const [text, selStart, selEnd] = await producer(
+  const result = await producer(
     before,
     selection,
     after,
@@ -743,6 +797,8 @@ async function updateBlockText(producer, ...args) {
     end,
     ...args,
   )
+  if (result == null) return
+  const [text, selStart, selEnd] = result
   await logseq.Editor.updateBlock(block.uuid, text)
   if (textarea?.isConnected) {
     textarea.focus()

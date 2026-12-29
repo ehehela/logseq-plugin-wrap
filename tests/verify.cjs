@@ -143,7 +143,8 @@ async function verify(debugLog) {
     await waitFor(() => hasButton(cloze), 'the default plugin toolbar');
     assert.equal(await evaluate('parent.logseq.api.check_current_is_db_graph()'), true);
     assert.equal(await hasButton(['Annotate', '标注']), false);
-    assert.equal(await evaluate(buttons + '.length'), 21);
+    assert.equal(await hasButton(['Migrate OG styles', '迁移 OG 样式']), true);
+    assert.equal(await evaluate(buttons + '.length'), 22);
     await verifyToolbarTheme();
     await editSample(original);
     const point = await waitFor(() => evaluate(`(() => {
