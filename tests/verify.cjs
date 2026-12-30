@@ -164,6 +164,12 @@ async function verify(debugLog) {
     })()`), 'visible submenu icons');
     await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
     await apply(removeFormatting, '[:mark {:class "kef-wrap-text-blue"} "sample"]', plain);
+    const nested = '**前[:mark {:class "kef-wrap-hl-red"} "中"]后**';
+    await evaluate(`document.activeElement.setRangeText(${JSON.stringify(nested)}, 7, 13, 'end');
+      document.activeElement.dispatchEvent(new Event('input', { bubbles: true }))`);
+    await apply(removeFormatting, nested, 'prefix 前中后 suffix');
+    await evaluate(`document.activeElement.setRangeText('sample', 7, 10, 'end');
+      document.activeElement.dispatchEvent(new Event('input', { bubbles: true }))`);
     await apply(bold, 'sample', 'prefix **sample** suffix');
     await shortcut('X');
     await waitFor(async () => await evaluate(editorValue) === plain, 'mod+shift+x removes bold');
@@ -260,6 +266,11 @@ async function verify(debugLog) {
     const settings = {
       'repl-db-smoke': { label: regex, regex: 'sample', replacement: 'changed', icon: customIcon },
       'wrap-custom': { label: customWrap, template: '《$^》', icon: customIcon, iconColor: '#7040a0' },
+      'transform-custom': {
+        label: 'Custom transform',
+        icon: customIcon,
+        rules: [{ regex: '《([^》]+)》', replacement: '<$1>' }, { regex: 'changed', replacement: 'done' }],
+      },
     };
     await evaluate(`${plugin}.updateSettings(${JSON.stringify(settings)})`);
     const settingsFile = path.join(path.dirname(debugLog), 'home', '.logseq', 'settings',
@@ -300,7 +311,9 @@ async function verify(debugLog) {
     await editSample(clozed);
     await apply([regex], 'sample', 'prefix  {{cloze changed}} suffix');
     await apply([customWrap], 'changed', 'prefix  {{cloze 《changed》}} suffix');
+    await apply(['Custom transform'], '《changed》', 'prefix  {{cloze <done>}} suffix');
     assert.equal(await hasButton(bold), false);
+    assert.equal(await hasButton(['Migrate OG styles', '迁移 OG 样式']), false);
     await checkPalette(customWrap);
   });
 }

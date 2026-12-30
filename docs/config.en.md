@@ -8,12 +8,15 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
 
 ## Shared settings for OG and DB
 
-Defining any `wrap-*`, `repl-*`, or `group-*` rule replaces the entire default set. Include each default rule you want to keep in your configuration.
+Any top-level key beginning with `wrap-*`, `repl-*`, `group-*` or `transform-*` replaces all default commands and their text styles. Include the commands you want to keep and define any required CSS in `custom.css`. CSS and global toolbar settings alone preserve the defaults.
 
 - `toolbar`: You can set it to `false` if you don't want to use the toolbar.
 - `toolbarShortcut`: An optional shortcut to toggle the toolbar visibility.
 - `wrap-*`: Your custom wrappings are defined here. Nonempty `binding` values must be unique. `template` defines how you want the selected text to be wrapped, `$^` represents the selected text. You can run a plugin command via `pluginCommand` and its result is represented by `$%`.
 - `repl-*`: Your custom replacements are defined here. Nonempty `binding` values must be unique. `regex` is the regular expression used to match text that you want to replace to, `replacement` defines what to replace the match with.
+- `transform-*` runs a `rules` array. Each rule uses `regex` and `replacement`, or literal `start` and `end` delimiters with `replacement`. For paired delimiters, `$1` is the enclosed text. Use `protect` to match intact spans whose internal delimiters should be ignored.
+- `mode` defaults to `"sequential"`, so each rule sees the previous result. `"single-pass"` matches only the original selection. Nested paired rules convert the innermost layer first. A regex capture can include other complete matches, but generated text is never matched again in the same pass.
+- `escape: "json-string"` encodes the text inserted at `$^` or a capture such as `$1`. `unescape: "json-string"` decodes a captured string. Omit both for literal text.
 - `group-*`: You can combine multiple commands into a same group using this setting (They'll show together in the toolbar).
 - `icon` supplies the SVG shape. Set `iconColor` to a CSS color such as `"#7040a0"` or `"var(--my-purple)"`. Omit it to follow the Logseq text color. SVG fill and stroke colors in the [original plugin](https://github.com/sethyuan/logseq-plugin-wrap) configuration no longer determine the icon color. Set `iconColor` to keep the previous color.
 
@@ -191,9 +194,7 @@ Defining any `wrap-*`, `repl-*`, or `group-*` rule replaces the entire default s
 
 **Configuration for Logseq DB (OG users should use the [OG configuration](#logseq-og) instead).**
 
-Keep `"db": true` on the DB rules shown below so the plugin escapes quotation marks and other special characters and recognizes the markup when removing formatting.
-
-The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep this key and omit `regex` and `replacement`. You can customize the label, icon, and shortcut.
+The DB example uses `transform-migrate-og` and `transform-clear`. The command names can change. The rules specify how each button works.
 
 ```json
 {
@@ -226,7 +227,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:span {:class \"kef-wrap-caption\"} \"$^\"]",
       "icon": "<svg t=\"1690249238216\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4930\" width=\"200\" height=\"200\"><path d=\"M128 213.333333v597.333334h768V213.333333H128zM42.666667 213.333333a85.333333 85.333333 0 0 1 85.333333-85.333333h768a85.333333 85.333333 0 0 1 85.333333 85.333333v597.333334a85.333333 85.333333 0 0 1-85.333333 85.333333H128a85.333333 85.333333 0 0 1-85.333333-85.333333V213.333333z m170.666666 469.333334a42.666667 42.666667 0 0 0 0 85.333333h597.333334a42.666667 42.666667 0 0 0 0-85.333333H213.333333z\" p-id=\"4931\" fill=\"#eee\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     }
   },
   "group-style": {
@@ -269,7 +270,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-red\"} \"$^\"]",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ffc7c7\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-green-hl": {
       "iconColor": "var(--kef-wrap-hl-green)",
@@ -277,7 +278,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-green\"} \"$^\"]",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#ccffc1\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-blue-hl": {
       "iconColor": "var(--kef-wrap-hl-blue)",
@@ -285,7 +286,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-hl-blue\"} \"$^\"]",
       "icon": "<svg t=\"1643262039637\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"6950\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><defs><style type=\"text/css\"></style></defs><path d=\"M114.727313 1024l0.305421-0.427589h-0.977347l0.671926 0.427589zM632.721199 809.365446c-156.680934 0-272.466006 41.644143-341.659116 75.927642L290.878831 972.108985C340.402833 942.605324 458.249497 885.720677 632.73647 885.720677H962.804862v-76.355231H632.73647z m-109.432317-72.018253l252.048617-528.378197a38.177615 38.177615 0 0 0-13.621773-48.790993L551.295981 24.464216a38.192886 38.192886 0 0 0-50.089031 7.696607L130.349594 483.908911a38.208157 38.208157 0 0 0-7.024682 35.886958c31.763776 100.315502 36.436716 182.626441 34.695817 234.777064L94.477906 870.449631h132.094549l32.221908-42.606219c49.78361-25.624815 134.15614-60.931474 233.326314-69.177839a38.147073 38.147073 0 0 0 31.152934-21.31838z m-59.343285-52.54767c-71.66702 8.505973-134.950235 28.572127-184.489509 49.157497l-45.339736-29.244053c-2.290657-50.883126-10.613377-114.716099-31.901215-187.849139l336.161539-409.874879 153.474014 98.986922-193.728492 408.653195-176.838714-112.746134-47.935814 60.015211 191.117142 121.847678-0.519215 1.053702z\" p-id=\"6951\" fill=\"#abdfff\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     }
   },
   "group-underline": {
@@ -295,7 +296,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-red\"} \"$^\"]",
       "icon": "<svg t=\"1702279166670\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4768\" width=\"200\" height=\"200\"><path d=\"M341.333333 128v384a170.666667 170.666667 0 1 0 341.333334 0V128h85.333333v384a256 256 0 1 1-512 0V128h85.333333zM170.666667 853.333333h682.666666v85.333334H170.666667v-85.333334z\" p-id=\"4769\" fill=\"#f00\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-green-underline": {
       "iconColor": "var(--kef-wrap-underline-green)",
@@ -303,7 +304,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-green\"} \"$^\"]",
       "icon": "<svg t=\"1702279166670\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4768\" width=\"200\" height=\"200\"><path d=\"M341.333333 128v384a170.666667 170.666667 0 1 0 341.333334 0V128h85.333333v384a256 256 0 1 1-512 0V128h85.333333zM170.666667 853.333333h682.666666v85.333334H170.666667v-85.333334z\" p-id=\"4769\" fill=\"#0f0\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-blue-underline": {
       "iconColor": "var(--kef-wrap-underline-blue)",
@@ -311,7 +312,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:u {:class \"kef-wrap-underline-blue\"} \"$^\"]",
       "icon": "<svg t=\"1702279166670\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"4768\" width=\"200\" height=\"200\"><path d=\"M341.333333 128v384a170.666667 170.666667 0 1 0 341.333334 0V128h85.333333v384a256 256 0 1 1-512 0V128h85.333333zM170.666667 853.333333h682.666666v85.333334H170.666667v-85.333334z\" p-id=\"4769\" fill=\"#00beff\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     }
   },
   "group-text": {
@@ -321,7 +322,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-red\"} \"$^\"]",
       "icon": "<svg t=\"1643270432116\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"12761\" width=\"200\" height=\"200\"><path d=\"M256 768h512a85.333333 85.333333 0 0 1 85.333333 85.333333v42.666667a85.333333 85.333333 0 0 1-85.333333 85.333333H256a85.333333 85.333333 0 0 1-85.333333-85.333333v-42.666667a85.333333 85.333333 0 0 1 85.333333-85.333333z m0 85.333333v42.666667h512v-42.666667H256z m401.578667-341.333333H366.421333L298.666667 682.666667H213.333333l256.128-640H554.666667l256 640h-85.333334l-67.754666-170.666667z m-33.877334-85.333333L512 145.365333 400.298667 426.666667h223.402666z\" p-id=\"12762\" fill=\"#f00\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-green-text": {
       "iconColor": "var(--kef-wrap-text-green)",
@@ -329,7 +330,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-green\"} \"$^\"]",
       "icon": "<svg t=\"1643270432116\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"12761\" width=\"200\" height=\"200\"><path d=\"M256 768h512a85.333333 85.333333 0 0 1 85.333333 85.333333v42.666667a85.333333 85.333333 0 0 1-85.333333 85.333333H256a85.333333 85.333333 0 0 1-85.333333-85.333333v-42.666667a85.333333 85.333333 0 0 1 85.333333-85.333333z m0 85.333333v42.666667h512v-42.666667H256z m401.578667-341.333333H366.421333L298.666667 682.666667H213.333333l256.128-640H554.666667l256 640h-85.333334l-67.754666-170.666667z m-33.877334-85.333333L512 145.365333 400.298667 426.666667h223.402666z\" p-id=\"12762\" fill=\"#0f0\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     },
     "wrap-blue-text": {
       "iconColor": "var(--kef-wrap-text-blue)",
@@ -337,7 +338,7 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:mark {:class \"kef-wrap-text-blue\"} \"$^\"]",
       "icon": "<svg t=\"1643270432116\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"12761\" width=\"200\" height=\"200\"><path d=\"M256 768h512a85.333333 85.333333 0 0 1 85.333333 85.333333v42.666667a85.333333 85.333333 0 0 1-85.333333 85.333333H256a85.333333 85.333333 0 0 1-85.333333-85.333333v-42.666667a85.333333 85.333333 0 0 1 85.333333-85.333333z m0 85.333333v42.666667h512v-42.666667H256z m401.578667-341.333333H366.421333L298.666667 682.666667H213.333333l256.128-640H554.666667l256 640h-85.333334l-67.754666-170.666667z m-33.877334-85.333333L512 145.365333 400.298667 426.666667h223.402666z\" p-id=\"12762\" fill=\"#00beff\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     }
   },
   "group-cloze": {
@@ -352,20 +353,129 @@ The DB-only `repl-migrate-og` command uses the built-in migration rules. Keep th
       "binding": "",
       "template": "[:span {:class \"kef-wrap-cloze\"} \"$^\"]",
       "icon": "<svg t=\"1682306531661\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"1454\" width=\"200\" height=\"200\"><path d=\"M917.333333 573.866667l-87.466666-87.466667c34.133333-32 66.133333-68.266667 91.733333-108.8 8.533333-14.933333 4.266667-34.133333-10.666667-44.8-14.933333-8.533333-34.133333-4.266667-44.8 10.666667-76.8 125.866667-209.066667 200.533333-356.266666 200.533333-145.066667 0-279.466667-74.666667-354.133334-198.4-8.533333-14.933333-29.866667-19.2-44.8-10.666667-14.933333 8.533333-19.2 29.866667-10.666666 44.8 25.6 40.533333 55.466667 76.8 91.733333 108.8l-85.333333 85.333334c-12.8 12.8-12.8 32 0 44.8 6.4 6.4 14.933333 8.533333 23.466666 8.533333s17.066667-2.133333 23.466667-8.533333l91.733333-91.733334c38.4 25.6 81.066667 46.933333 125.866667 59.733334l-34.133333 130.133333c-4.266667 17.066667 6.4 34.133333 23.466666 38.4 2.133333 0 6.4 2.133333 8.533334 2.133333 14.933333 0 27.733333-8.533333 29.866666-23.466666l36.266667-132.266667c25.6 4.266667 51.2 6.4 78.933333 6.4 27.733333 0 55.466667-2.133333 83.2-6.4l36.266667 132.266667c4.266667 14.933333 17.066667 23.466667 29.866667 23.466666 2.133333 0 6.4 0 8.533333-2.133333 17.066667-4.266667 27.733333-21.333333 23.466667-38.4L661.333333 584.533333c44.8-12.8 85.333333-34.133333 123.733334-59.733333l91.733333 91.733333c6.4 6.4 14.933333 8.533333 23.466667 8.533334s17.066667-2.133333 23.466666-8.533334c6.4-10.666667 6.4-29.866667-6.4-42.666666z\" fill=\"#eeeeee\" p-id=\"1455\"></path></svg>",
-      "db": true
+      "escape": "json-string"
     }
   },
-  "repl-migrate-og": {
+  "transform-migrate-og": {
     "label": "Migrate OG styles",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 7h15l-4-4m4 4-4 4M3 17h15m-5-4 5 4-5 4\"/></svg>"
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"black\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 7h15l-4-4m4 4-4 4M3 17h15m-5-4 5 4-5 4\"/></svg>",
+    "mode": "single-pass",
+    "protect": "\\[:(?:span \\{:class \"kef-wrap-(?:caption|cloze)|mark \\{:class \"kef-wrap-(?:hl|text)-(?:red|green|blue)|u \\{:class \"kef-wrap-underline-(?:red|green|blue))\"\\} \"((?:\\\\.|[^\"\\\\])*)\"\\]",
+    "rules": [
+      {
+        "start": "[[HashTag-caption]]==",
+        "end": "==",
+        "replacement": "[:span {:class \"kef-wrap-caption\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[#caption]]==",
+        "end": "==",
+        "replacement": "[:span {:class \"kef-wrap-caption\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[HashTag-red]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-red\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[#red]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-red\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[HashTag-green]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-green\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[#green]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-green\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[HashTag-blue]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-blue\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[#blue]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-hl-blue\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[_red]]==",
+        "end": "==",
+        "replacement": "[:u {:class \"kef-wrap-underline-red\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[_green]]==",
+        "end": "==",
+        "replacement": "[:u {:class \"kef-wrap-underline-green\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[_blue]]==",
+        "end": "==",
+        "replacement": "[:u {:class \"kef-wrap-underline-blue\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[$red]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-text-red\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[$green]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-text-green\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[$blue]]==",
+        "end": "==",
+        "replacement": "[:mark {:class \"kef-wrap-text-blue\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[HashTag-cloze]]==",
+        "end": "==",
+        "replacement": "[:span {:class \"kef-wrap-cloze\"} \"$1\"]",
+        "escape": "json-string"
+      },
+      {
+        "start": "[[#cloze]]==",
+        "end": "==",
+        "replacement": "[:span {:class \"kef-wrap-cloze\"} \"$1\"]",
+        "escape": "json-string"
+      }
+    ]
   },
-  "repl-clear": {
+  "transform-clear": {
     "label": "Remove formatting",
     "binding": "mod+shift+x",
-    "regex": "\\[\\[(?:#|\\$|_)(?:red|green|blue|cloze|caption)\\]\\]|==([^=]*)==|~~([^~]*)~~|\\^\\^([^\\^]*)\\^\\^|\\*\\*([^\\*]*)\\*\\*|\\*([^\\*]*)\\*|_([^_]*)_|\\$([^\\$]*)\\$|`([^`]*)`|\\[([^\\]]*)\\]\\([^\\]]*\\)",
-    "replacement": "$1$2$3$4$5$6$7$8$9",
     "icon": "<svg t=\"1643381967522\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"1377\" width=\"200\" height=\"200\"><path d=\"M824.4 438.8c0-37.6-30-67.6-67.6-67.6l-135.2 0L621.6 104.8c0-37.6-30-67.6-67.6-67.6-37.6 0-67.6 30-67.6 67.6l0 266.4L358.8 371.2c-37.6 0-67.6 30-67.6 67.6l0 67.6L828 506.4l0-67.6L824.4 438.8 824.4 438.8zM824.4 574c-11.2 0-536.8 0-536.8 0S250 972 88.4 972L280 972c75.2 0 108.8-217.6 108.8-217.6s33.6 195.2 3.6 217.6l105.2 0c-3.6 0 0 0 11.2 0 52.4-7.6 60-247.6 60-247.6s52.4 244 45.2 244c-26.4 0-78.8 0-105.2 0l0 0 154 0c-7.6 0 0 0 11.2 0 48.8-11.2 52.4-187.6 52.4-187.6s22.4 187.6 15.2 187.6c-18.8 0-48.8 0-67.6 0l-3.6 0 90 0C895.6 972 903.2 784.4 824.4 574L824.4 574z\" p-id=\"1378\" fill=\"#eeeeee\"></path></svg>",
-    "db": true
+    "mode": "single-pass",
+    "rules": [
+      {
+        "regex": "\\[:(?:span \\{:class \"kef-wrap-(?:caption|cloze)|mark \\{:class \"kef-wrap-(?:hl|text)-(?:red|green|blue)|u \\{:class \"kef-wrap-underline-(?:red|green|blue))\"\\} \"((?:\\\\.|[^\"\\\\])*)\"\\]",
+        "replacement": "$1",
+        "unescape": "json-string"
+      },
+      {
+        "regex": "\\[\\[(?:#|\\$|_)(?:red|green|blue|cloze|caption)\\]\\]|==([^=]*)==|~~([^~]*)~~|\\^\\^([^\\^]*)\\^\\^|\\*\\*([^\\*]*)\\*\\*|\\*([^\\*]*)\\*|_([^_]*)_|\\$([^\\$]*)\\$|`([^`]*)`|\\[([^\\]]*)\\]\\([^\\]]*\\)",
+        "replacement": "$1$2$3$4$5$6$7$8$9"
+      }
+    ]
   }
 }
 ```

@@ -14,11 +14,7 @@ https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 
 ## Migrate OG styles in Logseq DB
 
-After importing an OG graph, select the marked text in a block and click **Migrate OG styles** next to **Remove formatting**. For example, `[[HashTag-red]]==sample==` becomes `[:mark {:class "kef-wrap-hl-red"} "sample"]`.
-
-One click converts all complete, adjacent markers in the selection. The button covers colored highlights, underlines and text, Caption, and hidden text. For nested styles, click again to convert one more layer from the inside out. The outer style treats the inner markup as text, so the code may appear on screen. A Caption around an image reference displays `[[UUID]]` as text.
-
-To include the button in a custom toolbar, copy `repl-migrate-og` from the [DB configuration](docs/config.en.md#logseq-db).
+After importing an OG graph, select the text including its complete markup while editing a block, then click **Migrate OG styles** next to **Remove formatting**. For example, `[[HashTag-red]]==sample==` becomes `[:mark {:class "kef-wrap-hl-red"} "sample"]`.
 
 ## Optional customization
 
@@ -33,4 +29,4 @@ Use these guides if you want to change the default buttons, keyboard shortcuts, 
 
 ## About builtin "Remove formatting"
 
-Due to technical reason, nested formatting is not cleared completely, you can try to perform multiple removings in this case.
+For technical reasons, some nested formatting requires running "Remove formatting" multiple times to clear.
