@@ -1,0 +1,10 @@
+{
+  "name": "logseq-wrap-migration-recording",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dependencies for recording the OG style migration demonstration",
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "pngjs": "^7.0.0"
+  }
+}

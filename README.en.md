@@ -15,6 +15,7 @@ https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 ## Migrate OG styles in Logseq DB
 
 After importing an OG graph, select the text including its complete markup while editing a block, then click **Migrate OG styles** next to **Remove formatting**. For example, `[[HashTag-red]]==sample==` becomes `[:mark {:class "kef-wrap-hl-red"} "sample"]`.
+![Migrating OG styles](./docs/migrate-og.gif)
 
 ## Optional customization
 

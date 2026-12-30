@@ -15,6 +15,7 @@ https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 ## 在 Logseq DB 中迁移 OG 样式
 
 导入 OG 图谱后，在编辑块时选中带有完整标记的文字，点击浮动栏中「去除格式化」旁的 **迁移 OG 样式**。例如，`[[HashTag-red]]==示例==` 会转换为 `[:mark {:class "kef-wrap-hl-red"} "示例"]`。
+![迁移 OG 样式演示](./docs/migrate-og.gif)
 
 ## 自定义配置（可选）
 
