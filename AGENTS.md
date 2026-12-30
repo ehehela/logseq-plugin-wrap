@@ -33,3 +33,7 @@
 ## 提交消息
 
 使用约定式提交。标题采用 `<type>: <description>` 或 `<type>(<scope>): <description>`。
+
+## 功能约定
+
+涉及功能更改和新增时，读取并更新 [DESIGN.md](docs/DESIGN.md) 中的设计约定。
