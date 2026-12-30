@@ -4,6 +4,8 @@
 
 在仓库根目录使用本机的 Node.js 22.17.1。安装依赖时运行 `npm ci`，构建时运行 `npm run build`。插件入口为 `dist/index.html`。
 
+如果构建时 SWC 报错 `Failed to load native binding`，且执行 `npm ci` 后仍然失败，尝试在沙箱外的用户环境中重新运行 `npm run build`。
+
 ## 集成测试
 
 只在 `logseq-test-env` 创建的隔离会话中运行 Logseq DB 集成测试。按`logseq-test-env`的[自动化指南](../logseq-test-env/AUTOMATION.md)调试和清理会话。
