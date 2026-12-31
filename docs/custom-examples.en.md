@@ -6,7 +6,7 @@ This collection contains buttons you can add to Text Wrapper Rev. The examples w
 
 Open Text Wrapper Rev settings from the Logseq Plugins page. Each example is a standalone JSON object. To use multiple examples, combine their command entries in one top-level object, separated by commas; do not paste multiple sets of outer braces.
 
-**Custom commands replace all default commands and their text styles.** To keep the default buttons, first copy the complete OG or DB configuration from the [configuration guide](config.en.md), add the command entries to its top-level object, and define any required styles in `custom.css`. If you already have custom settings, add the entries to those settings. Consider backing up your configuration before editing it.
+**Custom commands replace all default commands; default text styles still load.** To keep the default buttons, first copy the complete OG or DB configuration from the [configuration guide](config.en.md) and add the command entries to its top-level object. If you already have custom settings, add the entries to those settings. Consider backing up your configuration before editing it.
 
 ## Convert punctuation
 

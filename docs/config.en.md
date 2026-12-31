@@ -8,7 +8,7 @@ Open Text Wrapper Rev settings from the Logseq Plugins page and choose the confi
 
 ## Shared settings for OG and DB
 
-Any top-level key beginning with `wrap-*`, `repl-*`, `group-*` or `transform-*` replaces all default commands and their text styles. Include the commands you want to keep and define any required CSS in `custom.css`. CSS and global toolbar settings alone preserve the defaults.
+Any top-level key beginning with `wrap-*`, `repl-*`, `group-*` or `transform-*` replaces all default commands. Include the commands you want to keep. Default text styles still load for the current graph type. CSS and global toolbar settings alone also preserve the default commands. Override the styles in `custom.css` as described in the [style guide](styles.en.md).
 
 - `toolbar`: You can set it to `false` if you don't want to use the toolbar.
 - `toolbarShortcut`: An optional shortcut to toggle the toolbar visibility.

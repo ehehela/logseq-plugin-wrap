@@ -266,6 +266,11 @@ async function verify(debugLog) {
     const settings = {
       'repl-db-smoke': { label: regex, regex: 'sample', replacement: 'changed', icon: customIcon },
       'wrap-custom': { label: customWrap, template: '《$^》', icon: customIcon, iconColor: '#7040a0' },
+      'group-colors': {
+        'wrap-yellow': { label: 'Custom yellow', template: '==$^==', icon: customIcon, iconColor: 'var(--kef-wrap-hl-yellow)' },
+        'wrap-underline': { label: 'Custom underline', template: '$^', icon: customIcon, iconColor: 'var(--kef-wrap-underline-green)' },
+        'wrap-text': { label: 'Custom text', template: '$^', icon: customIcon, iconColor: 'var(--kef-wrap-text-blue)' },
+      },
       'transform-custom': {
         label: 'Custom transform',
         icon: customIcon,
@@ -308,6 +313,33 @@ async function verify(debugLog) {
     assert.ok(customStyle.outline);
     assert.equal((await iconStyle([regex])).outline, false);
     assert.equal((await iconStyle([regex])).color, await evaluate("getComputedStyle(document.querySelector('#kef-wrap-toolbar')).color"));
+    for (const [label, color] of [
+      ['Custom yellow', 'rgb(254, 243, 172)'],
+      ['Custom underline', 'rgb(26, 196, 7)'],
+      ['Custom text', 'rgb(16, 77, 224)'],
+    ]) {
+      const icon = await iconStyle([label]);
+      assert.equal(icon.color, color, label + ' default color');
+      assert.ok(icon.mask && icon.outline);
+    }
+    await evaluate(`(() => {
+      const style = document.createElement('style');
+      style.id = 'wrap-test-user-css';
+      style.textContent = ':root { --my-color: #123456; --kef-wrap-underline-green: var(--my-color); }';
+      document.head.prepend(style);
+      const sample = document.createElement('u');
+      sample.id = 'wrap-test-user-sample';
+      sample.className = 'kef-wrap-underline-green';
+      sample.textContent = 'sample';
+      document.body.append(sample);
+    })()`);
+    assert.equal((await iconStyle(['Custom underline'])).color, 'rgb(18, 52, 86)');
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('#wrap-test-user-sample')).textDecorationColor"), 'rgb(18, 52, 86)');
+    await evaluate(`document.querySelector('#wrap-test-user-css').textContent +=
+      'html u.kef-wrap-underline-green { text-decoration-color: #654321 !important; }'`);
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('#wrap-test-user-sample')).textDecorationColor"), 'rgb(101, 67, 33)');
+    await evaluate("document.querySelector('#wrap-test-user-css').remove(); document.querySelector('#wrap-test-user-sample').remove()");
+    console.log('Passed: default styles with custom commands and user CSS overrides');
     await editSample(clozed);
     await apply([regex], 'sample', 'prefix  {{cloze changed}} suffix');
     await apply([customWrap], 'changed', 'prefix  {{cloze 《changed》}} suffix');

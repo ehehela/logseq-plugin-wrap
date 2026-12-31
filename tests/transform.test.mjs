@@ -9,6 +9,27 @@ import { convert, encode } from "../src/transform.mjs"
 const migrate = db.commands["transform-migrate-og"]
 const clear = db.commands["transform-clear"]
 
+test("built-in color buttons and their text styles use the same variables", () => {
+  for (const [kind, defaults] of [["og", og], ["db", db]]) {
+    for (const [group, type, colors] of [
+      ["group-hl", "hl", ["yellow", "red", "green", "blue"]],
+      ["group-underline", "underline", ["red", "green", "blue"]],
+      ["group-text", "text", ["red", "green", "blue"]],
+    ]) {
+      for (const color of colors) {
+        const key = `wrap-${color}-${type}`
+        const variable = `var(--kef-wrap-${type}-${color})`
+        assert.equal(defaults.commands[group][key].iconColor, variable)
+        const selector = color === "yellow" ? "mark" : kind === "db"
+          ? `${type === "underline" ? "u" : "mark"}.kef-wrap-${type}-${color}`
+          : `span[data-ref="${type === "hl" ? "#" : type === "underline" ? "_" : "$"}${color}"] + mark`
+        const block = defaults.styles.split(`${selector} {`)[1]?.split("}")[0]
+        assert.ok(block?.includes(variable), `${kind} ${key} style must use ${variable}`)
+      }
+    }
+  }
+})
+
 test("only command keys replace defaults, including when only a shortcut or icon is set", () => {
   const load = (settings, defaults = db) => loadConfig(settings, defaults, (label) => label)
   for (const defaults of [og, db]) {
@@ -19,7 +40,7 @@ test("only command keys replace defaults, including when only a shortcut or icon
       const key = prefix + "-custom"
       const custom = load({ [key]: prefix === "group" ? { "wrap-child": options } : options }, defaults)
       assert.deepEqual(custom.definitions.map((item) => item.key), [key])
-      assert.equal(custom.styles, "")
+      assert.equal(custom.styles, defaults.styles)
     }
   }
   assert.ok(og.commands["group-ref"]["wrap-annotate"].pluginCommand)

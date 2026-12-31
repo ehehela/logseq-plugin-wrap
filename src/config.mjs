@@ -15,5 +15,5 @@ export function loadConfig(settings, defaults, translate) {
       .map(command)
     return { key, items }
   })
-  return { definitions, styles: custom.length ? "" : defaults.styles }
+  return { definitions, styles: defaults.styles }
 }

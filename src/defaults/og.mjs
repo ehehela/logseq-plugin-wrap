@@ -160,7 +160,7 @@ export const commands = {
 }
 
 export const styles = `
-    :root {
+    :where(:root) {
       --kef-wrap-hl-yellow: #fef3ac;
       --kef-wrap-hl-red: #ffc7c7;
       --kef-wrap-hl-green: #ccffc1;

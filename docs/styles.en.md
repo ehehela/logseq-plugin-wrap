@@ -36,9 +36,7 @@ These toolbar rules work in Logseq OG and DB. Add the rules you want to Logseq�
 
 ## Highlights, underlines, and text colors
 
-Override the CSS variables below in Logseq’s `custom.css` to change both the toolbar icon and the corresponding style in your notes. For example, setting `--kef-wrap-hl-green` to `#e5d5ff` turns the green highlight icon and the highlighted background in your notes light purple. For dark mode only, set the variable inside `:root.dark`.
-
-To change only the color in your notes, override the relevant selector in the OG or DB example below. The toolbar icon will still use the color defined by the variable.
+Default text styles also load with custom commands. Override the CSS variables below in Logseq’s `custom.css` to change both the toolbar icon and the corresponding style in your notes. For example, setting `--kef-wrap-hl-green` to `#e5d5ff` turns the green highlight icon and the highlighted background in your notes light purple. For dark mode only, set the variable inside `:root.dark`.
 
 The plugin uses a global `mark` rule for the background and text colors of ordinary highlights, including `==Key point==` entered manually. Red, green, and blue highlights have their own rules, so changing `--kef-wrap-hl-yellow` leaves their backgrounds unchanged.
 
