@@ -22,6 +22,7 @@ After importing an OG graph, select the text including its complete markup while
 Use these guides if you want to change the default buttons, keyboard shortcuts, or text styles.
 
 - [Customize text wrapping, replacements, and shortcuts](docs/config.en.md) · [OG example](docs/config.en.md#logseq-og) · [DB example](docs/config.en.md#logseq-db)
+- [Practical custom command examples](docs/custom-examples.en.md)
 - [Customize the toolbar and text styles](docs/styles.en.md)
 
 ## Compatibility with Text Wrapper Plus

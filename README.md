@@ -22,6 +22,7 @@ https://github.com/user-attachments/assets/137ecb07-54ca-4f5c-b21e-f510aab10fcd
 如果想调整默认按钮、快捷键或文字样式，可以参考以下指南。
 
 - [自定义文字包围、替换和快捷键](docs/config.md) · [OG 示例](docs/config.md#logseq-og) · [DB 示例](docs/config.md#logseq-db)
+- [实用自定义功能示例](docs/custom-examples.md)
 - [自定义工具栏和文字样式](docs/styles.md)
 
 ## 与 Text Wrapper Plus 的兼容性
