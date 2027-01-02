@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $entryPoint -PathType Leaf)) {
 
 $releaseDir = Join-Path $root 'release'
 $archive = Join-Path $releaseDir "$($manifest.name)-v$($manifest.version).zip"
-$files = 'package.json', $manifest.logseq.icon, 'LICENSE', 'README.md', 'README.en.md',
+$files = 'package.json', $manifest.logseq.icon, 'LICENSE', 'README.md', 'README.zh.md',
     'docs', 'dist'
 New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
 Compress-Archive -LiteralPath ($files | ForEach-Object { Join-Path $root $_ }) -DestinationPath $archive -Force

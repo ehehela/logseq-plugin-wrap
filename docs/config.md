@@ -1,4 +1,4 @@
-中文 | [English](config.en.md) | [返回 README](../README.md)
+中文 | [English](config.en.md) | [返回 README](../README.zh.md)
 
 # 用户配置
 

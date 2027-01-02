@@ -1,4 +1,4 @@
-[中文](config.md) | English | [Back to README](../README.en.md)
+[中文](config.md) | English | [Back to README](../README.md)
 
 # User configs
 

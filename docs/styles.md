@@ -1,4 +1,4 @@
-中文 | [English](styles.en.md) | [返回 README](../README.md)
+中文 | [English](styles.en.md) | [返回 README](../README.zh.md)
 
 # 自定义工具栏样式
 
